@@ -52,22 +52,68 @@
       background: rgba(2, 0, 24, 0.85);
       backdrop-filter: blur(6px);
     }
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.22s ease;
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
+    .faq-item {
       overflow: hidden;
+      border: 1px solid #1B1142;
+      border-radius: 10px;
+      background: #07031A;
+      transition: border-color 0.2s ease;
     }
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
+    .faq-item.active {
+      border-color: rgba(124, 92, 255, 0.55);
     }
-    .faq-chevron {
-      transition: transform 0.2s ease;
+    .faq-question {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #F5F4FF;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .faq-question:hover {
+      background: #0F0633;
+    }
+    .faq-icon {
+      display: grid;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border: 1px solid #2A1D5E;
+      border-radius: 6px;
+      color: #9378FF;
+      background: #06002C;
+      font-size: 17px;
+      line-height: 1;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: #7C5CFF;
+      border-color: #7C5CFF;
+      color: #FFFFFF;
+    }
+    .faq-answer {
+      display: none;
+      padding: 12px 18px 16px;
+      border-top: 1px solid #1B1142;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #A39EC4;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -327,7 +373,7 @@
     <section id="faq" class="border-b border-line/70 py-14 sm:py-16">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <h2 class="mb-6 text-2xl font-bold tracking-tight text-white sm:text-3xl">FAQ</h2>
-        <div id="faqList" class="divide-y divide-line border-t border-b border-line"></div>
+        <div id="faqList" class="faq-list"></div>
       </div>
     </section>
   </main>
@@ -718,26 +764,123 @@
       updatePlayerUI();
     }
 
+    function slideStop(el) {
+      if (el._slideTimer) {
+        clearTimeout(el._slideTimer);
+        el._slideTimer = null;
+      }
+      el.style.transition = '';
+    }
+
+    function slideUp(el, duration = 240, callback) {
+      slideStop(el);
+      if (window.getComputedStyle(el).display === 'none') {
+        if (callback) callback();
+        return;
+      }
+      const startHeight = el.getBoundingClientRect().height;
+      const styles = window.getComputedStyle(el);
+      el.style.height = startHeight + 'px';
+      el.style.paddingTop = styles.paddingTop;
+      el.style.paddingBottom = styles.paddingBottom;
+      el.style.boxSizing = 'border-box';
+      el.style.overflow = 'hidden';
+      void el.offsetHeight;
+
+      el.style.transition = `height ${duration}ms ease, padding-top ${duration}ms ease, padding-bottom ${duration}ms ease`;
+      el.style.height = '0px';
+      el.style.paddingTop = '0px';
+      el.style.paddingBottom = '0px';
+
+      el._slideTimer = setTimeout(() => {
+        el.style.display = 'none';
+        el.style.height = '';
+        el.style.paddingTop = '';
+        el.style.paddingBottom = '';
+        el.style.boxSizing = '';
+        el.style.transition = '';
+        el._slideTimer = null;
+        if (callback) callback();
+      }, duration);
+    }
+
+    function slideDown(el, duration = 260, callback) {
+      slideStop(el);
+      const isHidden = window.getComputedStyle(el).display === 'none';
+      const startHeight = isHidden ? 0 : el.getBoundingClientRect().height;
+
+      el.style.display = 'block';
+      el.style.height = '';
+      el.style.paddingTop = '';
+      el.style.paddingBottom = '';
+      const targetStyles = window.getComputedStyle(el);
+      const targetPaddingTop = targetStyles.paddingTop;
+      const targetPaddingBottom = targetStyles.paddingBottom;
+      const targetHeight = el.scrollHeight;
+
+      el.style.boxSizing = 'border-box';
+      el.style.overflow = 'hidden';
+      el.style.height = startHeight + 'px';
+      el.style.paddingTop = isHidden ? '0px' : targetPaddingTop;
+      el.style.paddingBottom = isHidden ? '0px' : targetPaddingBottom;
+      void el.offsetHeight;
+
+      el.style.transition = `height ${duration}ms ease, padding-top ${duration}ms ease, padding-bottom ${duration}ms ease`;
+      el.style.height = targetHeight + 'px';
+      el.style.paddingTop = targetPaddingTop;
+      el.style.paddingBottom = targetPaddingBottom;
+
+      el._slideTimer = setTimeout(() => {
+        el.style.height = '';
+        el.style.paddingTop = '';
+        el.style.paddingBottom = '';
+        el.style.boxSizing = '';
+        el.style.transition = '';
+        el._slideTimer = null;
+        if (callback) callback();
+      }, duration);
+    }
+
     function renderFaq() {
       const list = document.getElementById('faqList');
-      list.innerHTML = FAQ_ITEMS.map(item => `
-        <div class="faq-item" data-open="false">
-          <button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left hover:text-white transition-colors">
-            <span class="text-sm font-semibold text-white">${item.q}</span>
-            <svg class="faq-chevron h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M6 9l6 6 6-6"/>
-            </svg>
+      list.innerHTML = FAQ_ITEMS.map((item, idx) => {
+        const isFirst = idx === 0;
+        return `
+        <div class="faq-item${isFirst ? ' active' : ''}">
+          <button type="button" class="faq-question" aria-expanded="${isFirst ? 'true' : 'false'}">
+            <span>${idx + 1}. ${item.q}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-content">
-            <div class="faq-inner pb-4 text-sm text-muted">${item.a}</div>
+          <div class="faq-answer"${isFirst ? ' style="display: block;"' : ''}>
+            ${item.a}
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
 
-      list.querySelectorAll('.faq-item button').forEach(btn => {
+      list.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
-          item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
+          const answer = item.querySelector('.faq-answer');
+          const isAlreadyActive = item.classList.contains('active');
+
+          // Закрываем остальные открытые пункты (аналог .stop(true, true).slideUp(240))
+          list.querySelectorAll('.faq-item.active').forEach(other => {
+            if (other === item) return;
+            other.classList.remove('active');
+            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            slideUp(other.querySelector('.faq-answer'), 240);
+          });
+
+          // Переключаем выбранный пункт
+          if (isAlreadyActive) {
+            item.classList.remove('active');
+            btn.setAttribute('aria-expanded', 'false');
+            slideUp(answer, 240);
+          } else {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+            slideDown(answer, 260);
+          }
         });
       });
     }
