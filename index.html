@@ -65,6 +65,69 @@
       flex-shrink: 0;
     }
 
+    /* Mobile: strictly one centered card per slide */
+    @media (max-width: 639px) {
+      #projectsRail {
+        gap: 0;
+      }
+      #projectsRail > .project-slide {
+        width: 100%;
+        padding-left: 2.75rem;
+        padding-right: 2.75rem;
+        scroll-snap-align: center;
+      }
+      #projectsRail > .project-slide .poster-card {
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #projectsRail > .project-slide .project-meta {
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* Edge gradient carousel arrows overlaying cards */
+    .rail-edge-btn {
+      position: absolute;
+      top: 0;
+      bottom: 0.5rem;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      width: 56px;
+      color: rgba(255, 255, 255, 0.78);
+      border: 0;
+      cursor: pointer;
+      transition: opacity 0.25s ease, color 0.18s ease, visibility 0.25s ease;
+    }
+    @media (min-width: 640px) {
+      .rail-edge-btn {
+        width: 84px;
+      }
+    }
+    .rail-edge-btn:hover {
+      color: #FFFFFF;
+    }
+    .rail-edge-btn.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .rail-edge-prev {
+      left: 0;
+      justify-content: flex-start;
+      padding-left: 0.75rem;
+      background: linear-gradient(90deg, rgba(5, 4, 14, 0.96) 0%, rgba(5, 4, 14, 0.55) 55%, rgba(5, 4, 14, 0) 100%);
+    }
+    .rail-edge-next {
+      right: 0;
+      justify-content: flex-end;
+      padding-right: 0.75rem;
+      background: linear-gradient(270deg, rgba(5, 4, 14, 0.96) 0%, rgba(5, 4, 14, 0.55) 55%, rgba(5, 4, 14, 0) 100%);
+    }
+
     .poster-card {
       position: relative;
       overflow: hidden;
@@ -445,19 +508,17 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="projPrevBtn" type="button" aria-label="Назад"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              ←
-            </button>
-            <button id="projNextBtn" type="button" aria-label="Вперёд"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              →
-            </button>
-          </div>
         </div>
 
-        <div id="projectsRail" class="gv-rail mt-10"></div>
+        <div class="relative mt-10">
+          <button id="projPrevBtn" type="button" aria-label="Назад" class="rail-edge-btn rail-edge-prev is-hidden">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="projectsRail" class="gv-rail"></div>
+          <button id="projNextBtn" type="button" aria-label="Вперёд" class="rail-edge-btn rail-edge-next">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -559,11 +620,11 @@
           <div class="flex items-center gap-2">
             <button id="newsPrevBtn" type="button" aria-label="Предыдущие новости"
                     class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              ←
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
             </button>
             <button id="newsNextBtn" type="button" aria-label="Следующие новости"
                     class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              →
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
         </div>
@@ -931,7 +992,7 @@
         : PROJECTS.filter(p => p.status === currentFilter);
 
       rail.innerHTML = items.map(p => `
-        <article class="group w-[260px] sm:w-[290px] cursor-pointer" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title}">
+        <article class="project-slide group sm:w-[290px] cursor-pointer" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title}">
           <div class="poster-card aspect-[3/4] flex flex-col justify-between p-5" style="background: ${p.gradient};">
             <div class="flex items-center justify-between">
               <span class="rounded-full bg-black/35 backdrop-blur px-2.5 py-1 text-[10px] font-medium text-white/90 border border-white/10">
@@ -947,7 +1008,7 @@
             <div class="text-[11px] font-medium text-white/50">Подробнее →</div>
           </div>
 
-          <div class="mt-3.5 px-0.5">
+          <div class="project-meta mt-3.5 px-0.5">
             <h3 class="text-base font-semibold text-white group-hover:text-accentSoft transition-colors leading-snug">${p.title}</h3>
             <p class="mt-1 text-xs text-subtle">${p.dateOrMeta}</p>
           </div>
@@ -1269,15 +1330,34 @@
             : 'filter-btn rounded-full border border-line px-4 py-1.5 text-xs font-medium text-muted hover:text-white transition-colors';
         });
         renderProjects();
+        projectsRailEl.scrollLeft = 0;
+        setTimeout(updateProjectsEdgeArrows, 60);
       });
     });
 
-    document.getElementById('projPrevBtn').addEventListener('click', () => {
-      document.getElementById('projectsRail').scrollBy({ left: -320, behavior: 'smooth' });
+    const projectsRailEl = document.getElementById('projectsRail');
+    const projPrevBtnEl = document.getElementById('projPrevBtn');
+    const projNextBtnEl = document.getElementById('projNextBtn');
+
+    function updateProjectsEdgeArrows() {
+      if (!projectsRailEl || !projPrevBtnEl || !projNextBtnEl) return;
+      const maxScroll = projectsRailEl.scrollWidth - projectsRailEl.clientWidth;
+      projPrevBtnEl.classList.toggle('is-hidden', projectsRailEl.scrollLeft <= 4);
+      projNextBtnEl.classList.toggle('is-hidden', maxScroll <= 4 || projectsRailEl.scrollLeft >= maxScroll - 4);
+    }
+
+    function getProjectScrollStep() {
+      return window.innerWidth < 640 ? projectsRailEl.clientWidth : 320;
+    }
+
+    projPrevBtnEl.addEventListener('click', () => {
+      projectsRailEl.scrollBy({ left: -getProjectScrollStep(), behavior: 'smooth' });
     });
-    document.getElementById('projNextBtn').addEventListener('click', () => {
-      document.getElementById('projectsRail').scrollBy({ left: 320, behavior: 'smooth' });
+    projNextBtnEl.addEventListener('click', () => {
+      projectsRailEl.scrollBy({ left: getProjectScrollStep(), behavior: 'smooth' });
     });
+    projectsRailEl.addEventListener('scroll', updateProjectsEdgeArrows, { passive: true });
+    window.addEventListener('resize', updateProjectsEdgeArrows, { passive: true });
 
     document.getElementById('newsPrevBtn').addEventListener('click', () => {
       document.getElementById('newsRail').scrollBy({ left: -360, behavior: 'smooth' });
@@ -1372,6 +1452,7 @@
     renderNews();
     renderFaq();
     updateHeaderSupportState();
+    setTimeout(updateProjectsEdgeArrows, 80);
   </script>
 </body>
 </html>
