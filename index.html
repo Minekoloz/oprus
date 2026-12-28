@@ -183,12 +183,12 @@
       position: relative;
       overflow: hidden;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.16);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     }
     .poster-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(124, 92, 255, 0.45);
+      border-color: rgba(124, 92, 255, 0.65);
     }
     .poster-card .poster-monogram {
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
@@ -835,6 +835,7 @@
         statusLabel: 'В работе',
         dateOrMeta: 'До 458 серии · блок 475–491',
         monogram: 'OP',
+        posterUrl: 'https://sun9-83.vkuserphoto.ru/impg/iUVccLFsiiyjX36Ov68A07rUSYbQurkXTKAPqw/zpmLZOfms_8.jpg?size=320x480&quality=90&sign=274eeab9091a7e547cb78821977b2846&c_uniq_tag=b09azrsm7qdfCrn6rqqdfWNSSOvuAp444yfe8KIZgRE',
         gradient: 'linear-gradient(155deg, #27007D 0%, #0D0528 52%, #070514 100%)',
         format: 'Многоголосая закадровая',
         access: '001–421 бесплатно · 422+ по поддержке',
@@ -850,6 +851,7 @@
         statusLabel: 'Сбор',
         dateOrMeta: '304 195 ₽ / 500 000 ₽',
         monogram: 'JJ',
+        posterUrl: 'https://sun1-83.vkuserphoto.ru/impg/f_LgqFMl4Y2VvXSM6MINugjfOIQHmRDLSxwj7w/kHvRdRb8au4.jpg?size=320x480&quality=90&sign=cbdae811e13fb577c388494b66e482bb&c_uniq_tag=PKw4KuO0Vp3Vq499PZzW6R3kSIYX6zsQut83ApXNyOY',
         gradient: 'linear-gradient(155deg, #3B08A6 0%, #110530 50%, #070514 100%)',
         format: 'Дубляж',
         access: 'По волнам (VIP, 1, 2, 3)',
@@ -865,6 +867,7 @@
         statusLabel: 'Сбор',
         dateOrMeta: '42 400 ₽ / 135 000 ₽',
         monogram: 'MN',
+        posterUrl: 'https://sun1-86.vkuserphoto.ru/impg/cS12c-sbVUo2z4Tr1m9BjF86KrQ2S6Tydd9iLQ/EF71aTnpcnw.jpg?size=320x480&quality=90&sign=c76aab342d9f78aade7b05f9b3bd50a5&c_uniq_tag=nCrEQefY2wY3NYEUJn892MlBWSOwiDAdUzXYU9tskP0',
         gradient: 'linear-gradient(155deg, #21105E 0%, #0A0622 54%, #060412 100%)',
         format: 'Озвучка',
         access: 'Релиз выйдет в сеть',
@@ -1064,18 +1067,26 @@
       rail.innerHTML = items.map(p => `
         <article class="project-slide group sm:w-[290px] cursor-pointer" data-project-id="${p.id}" tabindex="0" role="button" aria-label="${p.title}">
           <div class="poster-card aspect-[3/4] flex flex-col justify-between p-5" style="background: ${p.gradient};">
-            <div class="flex items-center justify-between">
-              <span class="rounded-full bg-black/35 backdrop-blur px-2.5 py-1 text-[10px] font-medium text-white/90 border border-white/10">
+            ${p.posterUrl ? `
+              <img src="${p.posterUrl}" alt="${p.title}" loading="lazy" referrerpolicy="no-referrer"
+                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#05040E]/90 via-[#05040E]/15 to-[#05040E]/55 pointer-events-none"></div>
+            ` : ''}
+
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="rounded-full bg-black/50 backdrop-blur px-2.5 py-1 text-[10px] font-medium text-white/95 border border-white/15">
                 ${p.statusLabel}
               </span>
-              <span class="text-[11px] font-medium text-white/40">${p.format.split(' ')[0]}</span>
+              <span class="text-[11px] font-medium text-white/70">${p.format.split(' ')[0]}</span>
             </div>
 
-            <div class="poster-monogram my-auto text-center select-none">
-              <span class="text-5xl font-extrabold tracking-tight text-white/15">${p.monogram}</span>
-            </div>
+            ${p.posterUrl ? '' : `
+              <div class="poster-monogram my-auto text-center select-none">
+                <span class="text-5xl font-extrabold tracking-tight text-white/15">${p.monogram}</span>
+              </div>
+            `}
 
-            <div class="text-[11px] font-medium text-white/50">Подробнее →</div>
+            <div class="relative z-10 text-[11px] font-medium text-white/80 group-hover:text-white transition-colors">Подробнее →</div>
           </div>
 
           <div class="project-meta mt-3.5 px-0.5">
