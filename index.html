@@ -94,6 +94,34 @@
       backdrop-filter: blur(10px);
     }
 
+    /* Floating vertical social buttons dock (between hero and footer) */
+    .floating-socials {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.5rem;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.625rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+    }
+    @media (min-width: 640px) {
+      .floating-socials {
+        right: 2rem;
+      }
+    }
+    .floating-socials.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
     /* Header support button appears only after scrolling past hero CTA */
     .header-support-btn {
       border-color: #FFFFFF;
@@ -359,7 +387,7 @@
 
   <main class="pt-[72px] overflow-x-clip">
     <!-- Hero: Spacious GamesVoice-inspired statement -->
-    <section class="hero-ambient relative border-b border-line">
+    <section id="hero" class="hero-ambient relative border-b border-line">
       <div class="mx-auto max-w-[1280px] px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28">
         <div class="max-w-3xl">
           <p class="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-accentSoft">
@@ -378,14 +406,23 @@
               <span>Поддержать проект</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a href="https://vk.ru/oprus" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors">
-              <span>Группа ВК</span>
-              <span class="text-muted text-xs">17,9K</span>
+                        <a href="https://vk.ru/oprus" target="_blank" rel="noopener noreferrer" aria-label="Группа ВК OPRUS"
+               class="inline-flex h-[46px] items-center gap-2.5 rounded-full border border-line px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors">
+              <span class="text-muted text-xs tabular-nums">Наш</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/VK_Compact_Logo_%282021-present%29.svg"
+                   alt="VK" class="h-5 w-5 shrink-0 object-contain" />
             </a>
-            <a href="https://boosty.to/oprus" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors">
-              <span>Boosty</span>
+            <a href="https://t.me/oprus_dub" target="_blank" rel="noopener noreferrer" aria-label="Telegram OPRUS"
+               class="inline-flex h-[46px] items-center gap-2.5 rounded-full border border-line px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors">
+              <span class="text-muted text-xs tabular-nums">Наш</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Telegram_2019_Logo.svg"
+                   alt="Telegram" class="h-5 w-5 shrink-0 object-contain opacity-95 hover:opacity-100 transition-opacity" />
+            </a>
+            <a href="https://boosty.to/oprus" target="_blank" rel="noopener noreferrer" aria-label="Boosty OPRUS"
+               class="inline-flex h-[46px] items-center gap-1.5 rounded-full border border-line px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors">
+              <span class="text-muted text-xs tabular-nums">Наш</span>
+              <img src="https://logosandtypes.com/wp-content/uploads/2025/05/boosty.svg"
+                   alt="Boosty" class="h-7 shrink-0 object-contain opacity-95 hover:opacity-100 transition-opacity" />
             </a>
           </div>
         </div>
@@ -630,6 +667,28 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating vertical social dock (visible after hero, hidden on footer) -->
+  <aside id="floatingSocials" class="floating-socials" aria-label="Быстрые ссылки на соцсети" aria-hidden="true">
+        <a href="https://vk.ru/oprus" target="_blank" rel="noopener noreferrer" aria-label="Группа ВК OPRUS"
+       class="inline-flex h-[46px] items-center gap-2.5 rounded-full border border-line bg-canvas/85 backdrop-blur-md px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors shadow-lg">
+      <span class="text-muted text-xs tabular-nums">Наш</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/VK_Compact_Logo_%282021-present%29.svg"
+           alt="VK" class="h-5 w-5 shrink-0 object-contain" />
+    </a>
+    <a href="https://t.me/oprus_dub" target="_blank" rel="noopener noreferrer" aria-label="Telegram OPRUS"
+       class="inline-flex h-[46px] items-center gap-2.5 rounded-full border border-line bg-canvas/85 backdrop-blur-md px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors shadow-lg">
+      <span class="text-muted text-xs tabular-nums">Наш</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Telegram_2019_Logo.svg"
+           alt="Telegram" class="h-5 w-5 shrink-0 object-contain opacity-95 hover:opacity-100 transition-opacity" />
+    </a>
+    <a href="https://boosty.to/oprus" target="_blank" rel="noopener noreferrer" aria-label="Boosty OPRUS"
+       class="inline-flex h-[46px] items-center gap-1.5 rounded-full border border-line bg-canvas/85 backdrop-blur-md px-5 text-sm font-medium text-white/85 hover:border-lineStrong hover:text-white transition-colors shadow-lg">
+      <span class="text-muted text-xs tabular-nums">Наш</span>
+      <img src="https://logosandtypes.com/wp-content/uploads/2025/05/boosty.svg"
+           alt="Boosty" class="h-7 shrink-0 object-contain opacity-95 hover:opacity-100 transition-opacity" />
+    </a>
+  </aside>
 
   <!-- Subtle toast notification -->
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 rounded-full border border-lineStrong bg-elevated px-5 py-2.5 text-xs font-medium text-white shadow-xl transition-all duration-300"></div>
@@ -1272,15 +1331,34 @@
     /* Header "Поддержать" button turns white after hero CTA scrolls past header */
     function updateHeaderSupportState() {
       const heroBtn = document.getElementById('heroSupportBtn');
+      const heroSection = document.getElementById('hero');
+      const footer = document.querySelector('footer');
       const headerBtn = document.getElementById('headerSupportBtn');
+      const floatingSocials = document.getElementById('floatingSocials');
       const menu = document.getElementById('mobileMenu');
-      if (!heroBtn || !headerBtn) return;
-      if (menu && menu.classList.contains('is-open')) {
-        headerBtn.classList.remove('is-visible');
-        return;
+      const isMenuOpen = Boolean(menu && menu.classList.contains('is-open'));
+
+      if (headerBtn && heroBtn) {
+        if (isMenuOpen) {
+          headerBtn.classList.remove('is-visible');
+        } else {
+          const rect = heroBtn.getBoundingClientRect();
+          headerBtn.classList.toggle('is-visible', rect.bottom <= 72);
+        }
       }
-      const rect = heroBtn.getBoundingClientRect();
-      headerBtn.classList.toggle('is-visible', rect.bottom <= 72);
+
+      if (floatingSocials && heroSection && footer) {
+        if (isMenuOpen) {
+          floatingSocials.classList.remove('is-visible');
+          floatingSocials.setAttribute('aria-hidden', 'true');
+        } else {
+          const pastHero = heroSection.getBoundingClientRect().bottom <= 72;
+          const reachedFooter = footer.getBoundingClientRect().top <= window.innerHeight - 16;
+          const showDock = pastHero && !reachedFooter;
+          floatingSocials.classList.toggle('is-visible', showDock);
+          floatingSocials.setAttribute('aria-hidden', showDock ? 'false' : 'true');
+        }
+      }
     }
     window.addEventListener('scroll', updateHeaderSupportState, { passive: true });
     window.addEventListener('resize', updateHeaderSupportState, { passive: true });
