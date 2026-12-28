@@ -108,8 +108,21 @@
 
     /* Mobile: strictly one centered card per slide + visible purple-to-transparent edge buttons */
     @media (max-width: 639px) {
-      #projectsRail {
+      #projectsRail,
+      #newsRail {
         gap: 0;
+      }
+      #newsRail > .news-slide {
+        width: 100%;
+        padding-left: 3.5rem;
+        padding-right: 3.5rem;
+        scroll-snap-align: center;
+      }
+      #newsRail > .news-slide > a {
+        width: 100%;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
       }
       .rail-edge-btn {
         color: #FFFFFF;
@@ -674,21 +687,19 @@
     <!-- Section 4: News Horizontal Rail (GamesVoice signature editorial feed) -->
     <section id="news" class="scroll-mt-[72px] border-b border-line py-20 sm:py-24">
       <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div class="flex items-end justify-between gap-4">
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-white sm:text-4xl">Новости</h2>
-          <div class="flex items-center gap-2">
-            <button id="newsPrevBtn" type="button" aria-label="Предыдущие новости"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-            </button>
-            <button id="newsNextBtn" type="button" aria-label="Следующие новости"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-lineStrong hover:text-white transition-colors">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-white sm:text-4xl">Новости</h2>
 
-        <div id="newsRail" class="gv-rail mt-10"></div>
+        <div class="relative mt-10 -mx-5 sm:mx-0">
+          <div id="newsGlowLeft" class="rail-bg-glow rail-bg-glow-left is-hidden sm:hidden" aria-hidden="true"></div>
+          <div id="newsGlowRight" class="rail-bg-glow rail-bg-glow-right sm:hidden" aria-hidden="true"></div>
+          <button id="newsPrevBtn" type="button" aria-label="Предыдущие новости" class="rail-edge-btn rail-edge-prev is-hidden">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="newsRail" class="gv-rail relative z-10"></div>
+          <button id="newsNextBtn" type="button" aria-label="Следующие новости" class="rail-edge-btn rail-edge-next">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1207,19 +1218,21 @@
     function renderNews() {
       const rail = document.getElementById('newsRail');
       rail.innerHTML = NEWS_ITEMS.map(item => `
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="group w-[290px] sm:w-[340px] flex flex-col justify-between rounded-2xl border border-line bg-elevated/60 p-6 hover:border-lineStrong hover:bg-elevated transition-all">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-subtle">
-              <span>${item.date}</span>
-              <span class="text-accentSoft">${item.tag}</span>
+        <div class="news-slide sm:w-[340px] flex">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+             class="group flex w-full flex-col justify-between rounded-2xl border border-line bg-elevated/60 p-6 hover:border-lineStrong hover:bg-elevated transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-subtle">
+                <span>${item.date}</span>
+                <span class="text-accentSoft">${item.tag}</span>
+              </div>
+              <h3 class="mt-4 text-base font-medium leading-snug text-white group-hover:text-accentSoft transition-colors">
+                ${item.title}
+              </h3>
             </div>
-            <h3 class="mt-4 text-base font-medium leading-snug text-white group-hover:text-accentSoft transition-colors">
-              ${item.title}
-            </h3>
-          </div>
-          <span class="mt-6 text-xs font-medium text-muted group-hover:text-white transition-colors">Читать в ВК →</span>
-        </a>
+            <span class="mt-6 text-xs font-medium text-muted group-hover:text-white transition-colors">Читать в ВК →</span>
+          </a>
+        </div>
       `).join('');
     }
 
@@ -1425,12 +1438,35 @@
     projectsRailEl.addEventListener('scroll', updateProjectsEdgeArrows, { passive: true });
     window.addEventListener('resize', updateProjectsEdgeArrows, { passive: true });
 
-    document.getElementById('newsPrevBtn').addEventListener('click', () => {
-      document.getElementById('newsRail').scrollBy({ left: -360, behavior: 'smooth' });
+    const newsRailEl = document.getElementById('newsRail');
+    const newsPrevBtnEl = document.getElementById('newsPrevBtn');
+    const newsNextBtnEl = document.getElementById('newsNextBtn');
+    const newsGlowLeftEl = document.getElementById('newsGlowLeft');
+    const newsGlowRightEl = document.getElementById('newsGlowRight');
+
+    function updateNewsEdgeArrows() {
+      if (!newsRailEl || !newsPrevBtnEl || !newsNextBtnEl) return;
+      const maxScroll = newsRailEl.scrollWidth - newsRailEl.clientWidth;
+      const hideLeft = newsRailEl.scrollLeft <= 4;
+      const hideRight = maxScroll <= 4 || newsRailEl.scrollLeft >= maxScroll - 4;
+      newsPrevBtnEl.classList.toggle('is-hidden', hideLeft);
+      newsNextBtnEl.classList.toggle('is-hidden', hideRight);
+      if (newsGlowLeftEl) newsGlowLeftEl.classList.toggle('is-hidden', hideLeft);
+      if (newsGlowRightEl) newsGlowRightEl.classList.toggle('is-hidden', hideRight);
+    }
+
+    function getNewsScrollStep() {
+      return window.innerWidth < 640 ? newsRailEl.clientWidth : 360;
+    }
+
+    newsPrevBtnEl.addEventListener('click', () => {
+      newsRailEl.scrollBy({ left: -getNewsScrollStep(), behavior: 'smooth' });
     });
-    document.getElementById('newsNextBtn').addEventListener('click', () => {
-      document.getElementById('newsRail').scrollBy({ left: 360, behavior: 'smooth' });
+    newsNextBtnEl.addEventListener('click', () => {
+      newsRailEl.scrollBy({ left: getNewsScrollStep(), behavior: 'smooth' });
     });
+    newsRailEl.addEventListener('scroll', updateNewsEdgeArrows, { passive: true });
+    window.addEventListener('resize', updateNewsEdgeArrows, { passive: true });
 
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       fundraisers = INITIAL_FUNDRAISERS.map(f => ({ ...f }));
@@ -1518,7 +1554,7 @@
     renderNews();
     renderFaq();
     updateHeaderSupportState();
-    setTimeout(updateProjectsEdgeArrows, 80);
+    setTimeout(() => { updateProjectsEdgeArrows(); updateNewsEdgeArrows(); }, 80);
   </script>
 </body>
 </html>
