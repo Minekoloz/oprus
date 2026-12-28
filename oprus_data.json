@@ -1,0 +1,224 @@
+{
+  "projects": [
+    {
+      "id": "one-piece",
+      "title": "One Piece. Большой куш",
+      "subtitle": "До 458 серии · блок 475–491",
+      "status": "active",
+      "statusLabel": "В работе",
+      "voiceType": "Многоголосая закадровая",
+      "posterUrl": "https://sun1-84.vkuserphoto.ru/o2aJznkYt5N2c6IwpXFO_zsOWli4sO2A_iJ78A/zee4yReC4Lo.jpg",
+      "monogram": "OP",
+      "gradient": "linear-gradient(155deg, #27007D 0%, #0D0528 52%, #070514 100%)",
+      "details": {
+        "format": "Многоголосая закадровая",
+        "access": "001–421 бесплатно · 422+ по поддержке",
+        "extras": "Фильмы 1, 2, 3, 5, 6, 7, 10 · кроссовер с «Торико»",
+        "summary": "Прямое продолжение озвучки 2х2 (с 131-й серии). В работе блок 475–491, в группе ВК доступны превью 459–461."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/topic-99481008_47425104",
+        "fragmentIds": [
+          "op-461",
+          "op-460"
+        ]
+      }
+    },
+    {
+      "id": "jojo",
+      "title": "Невероятные приключения Джоджо",
+      "subtitle": "304 195 ₽ / 500 000 ₽",
+      "status": "fundraising",
+      "statusLabel": "Сбор",
+      "voiceType": "Дубляж",
+      "posterUrl": "https://sun9-38.vkuserphoto.ru/yNlzO7weR5bHGLX7CLGGKssP63uB_Km6BBHOXQ/7FqmRscm0Zo.jpg",
+      "monogram": "JJ",
+      "gradient": "linear-gradient(155deg, #3B08A6 0%, #110530 50%, #070514 100%)",
+      "details": {
+        "format": "Дубляж",
+        "access": "По волнам (VIP, 1, 2, 3)",
+        "extras": "6-я серия откроется при 330 000 ₽",
+        "summary": "Дубляж первого сезона. Выход новых серий зависит от прогресса народного сбора."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/topic-99481008_68750124",
+        "fragmentIds": [
+          "jojo-01",
+          "jojo-02",
+          "jojo-op1"
+        ]
+      }
+    },
+    {
+      "id": "monster",
+      "title": "Монстр",
+      "subtitle": "42 400 ₽ / 135 000 ₽",
+      "status": "fundraising",
+      "statusLabel": "Сбор",
+      "voiceType": "Озвучка",
+      "posterUrl": "https://sun9-50.vkuserphoto.ru/k4SdJ_xXhdlp16hP2roZQzrY9SPa0cyObfWh3Q/xJcHzb_63zA.jpg",
+      "monogram": "MN",
+      "gradient": "linear-gradient(155deg, #21105E 0%, #0A0622 54%, #060412 100%)",
+      "details": {
+        "format": "Озвучка",
+        "access": "Релиз выйдет в сеть",
+        "extras": "От 100 ₽ · ранний доступ от 1 500 ₽",
+        "summary": "Народный сбор на озвучку «Монстра». Спонсорам от 1 500 ₽ — ранний доступ на 2 недели."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/oprus",
+        "fragmentIds": [
+          "monster-op"
+        ]
+      }
+    },
+    {
+      "id": "naruto",
+      "title": "Наруто",
+      "subtitle": "Плейлист обновляется в ВК",
+      "status": "active",
+      "statusLabel": "В работе",
+      "voiceType": "Закадровая",
+      "posterUrl": "https://sun1-55.userapi.com/4gR6Aw_pg-yQEc0SIbWTqb7hgVxj5U5tJ8fRfw/b1TsuOs5da8.jpg",
+      "monogram": "NR",
+      "gradient": "linear-gradient(155deg, #2B0970 0%, #0C0526 52%, #070514 100%)",
+      "details": {
+        "format": "Закадровая",
+        "access": "Оплата доступа в ВК",
+        "extras": "28 фото актёров в альбоме ВК",
+        "summary": "Профессиональный перевод и многоголосая озвучка классического «Наруто»."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/oprus",
+        "fragmentIds": []
+      }
+    },
+    {
+      "id": "fma",
+      "title": "Стальной Алхимик ТВ1",
+      "subtitle": "Ремастер · доступ открыт",
+      "status": "released",
+      "statusLabel": "Доступно",
+      "voiceType": "Озвучка / Ремастер",
+      "posterUrl": "https://sun9-37.vkuserphoto.ru/GDDPA48W4AHulyhFrh2Bd8j721qZSRQqLyrhKA/WBxSOMzRWsE",
+      "monogram": "FA",
+      "gradient": "linear-gradient(155deg, #1D0652 0%, #09051F 54%, #060412 100%)",
+      "details": {
+        "format": "Озвучка / Ремастер",
+        "access": "Обсуждение в ВК",
+        "extras": "Первый сериал (ТВ1)",
+        "summary": "Обновлённое издание первого сериала. Подробности доступа — в обсуждении группы ВК."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/oprus",
+        "fragmentIds": []
+      }
+    },
+    {
+      "id": "music",
+      "title": "Опенинги и эндинги",
+      "subtitle": "28 OP · 20 ED One Piece + каверы",
+      "status": "released",
+      "statusLabel": "Доступно",
+      "voiceType": "Русские каверы",
+      "posterUrl": null,
+      "monogram": "OP/ED",
+      "gradient": "linear-gradient(155deg, #320096 0%, #0D0528 52%, #070514 100%)",
+      "details": {
+        "format": "Русские каверы",
+        "access": "Открытые плейлисты VK Video",
+        "extras": "JoJo OP1 · Монстр OP",
+        "summary": "Адаптация и запись опенингов и эндингов на русском языке. Приём заявок открыт в ВК."
+      },
+      "links": {
+        "vkUrl": "https://vk.ru/oprus",
+        "fragmentIds": [
+          "jojo-op1",
+          "monster-op"
+        ]
+      }
+    }
+  ],
+  "fragments": [
+    {
+      "id": "op-461",
+      "project": "One Piece",
+      "title": "461 [ПРЕВЬЮ]",
+      "durationText": "0:29",
+      "vkUrl": "https://m.vkvideo.ru/video-99481008_456240741",
+      "vkEmbedUrl": "https://vkvideo.ru/video_ext.php?oid=-99481008&id=456240741&hd=2"
+    },
+    {
+      "id": "op-460",
+      "project": "One Piece",
+      "title": "460 [ПРЕВЬЮ]",
+      "durationText": "0:29",
+      "vkUrl": "https://vk.ru/oprus",
+      "vkEmbedUrl": null
+    },
+    {
+      "id": "jojo-01",
+      "project": "Джоджо",
+      "title": "01 «Начало Джоджо»",
+      "durationText": "4:21",
+      "vkUrl": "https://vkvideo.ru/video-99481008_456240734",
+      "vkEmbedUrl": "https://vkvideo.ru/video_ext.php?oid=-99481008&id=456240734&hd=2"
+    },
+    {
+      "id": "jojo-02",
+      "project": "Джоджо",
+      "title": "02 «Дио в ярости»",
+      "durationText": "0:38",
+      "vkUrl": "https://vk.ru/oprus",
+      "vkEmbedUrl": null
+    },
+    {
+      "id": "jojo-op1",
+      "project": "Кавер",
+      "title": "JoJo — Opening 1 (RU)",
+      "durationText": "1:30",
+      "vkUrl": "https://vk.ru/oprus",
+      "vkEmbedUrl": null
+    },
+    {
+      "id": "monster-op",
+      "project": "Кавер",
+      "title": "Монстр — Опенинг (RU)",
+      "durationText": "1:26",
+      "vkUrl": "https://vk.ru/oprus",
+      "vkEmbedUrl": null
+    }
+  ],
+  "news": [
+    {
+      "date": "26 дек 2026",
+      "tag": "Джоджо",
+      "title": "Для 3-ей волны спонсоров открылась 2-я серия «Джоджо» в дубляже",
+      "url": "https://vk.ru/topic-99481008_68750124"
+    },
+    {
+      "date": "25 дек 2026",
+      "tag": "Сбор",
+      "title": "На озвучку «Монстра» собрано 42 400 ₽ из 135 000 ₽",
+      "url": "https://vk.ru/oprus"
+    },
+    {
+      "date": "24 дек 2026",
+      "tag": "One Piece",
+      "title": "Опубликовано превью 461-й серии с озвучкой OPRUS",
+      "url": "https://m.vkvideo.ru/video-99481008_456240741"
+    },
+    {
+      "date": "23 дек 2026",
+      "tag": "Джоджо",
+      "title": "Статус сбора: 304 195 ₽ из 500 000 ₽ — 6-я серия при 330 000 ₽",
+      "url": "https://vk.ru/topic-99481008_68750124"
+    },
+    {
+      "date": "19 дек 2026",
+      "tag": "One Piece",
+      "title": "Тексты блока 475–491 проходят финальную проверку перед записью",
+      "url": "https://vk.ru/topic-99481008_47425104"
+    }
+  ]
+}
