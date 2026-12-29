@@ -923,13 +923,7 @@
     let FRAGMENTS = [];
     let NEWS_ITEMS = [];
 
-    const FAQ_ITEMS = [
-      { q: 'До какой серии озвучен «One Piece»?', a: 'До 458-й серии (в ВК уже есть превью 459–461). Блок 475–491 находится в производстве.' },
-      { q: 'Где смотреть бесплатно?', a: 'Серии One Piece 001–421 собраны в закреплённом посте ВК. Серии 422+ открываются за поддержку проекта.' },
-      { q: 'Почему закадр, а не дубляж?', a: 'У «One Piece» нет отдельной дорожки без японской речи, а дубляж дороже в разы. «Джоджо» делаем в дубляже.' },
-      { q: 'Будут ли DVD-диски?', a: 'Нет, выпуск дисков не планируется.' },
-      { q: 'Как связаться без ВК?', a: 'Почта руководителя открыта в контактах группы ВК. Также есть Telegram: t.me/oprus_dub.' }
-    ];
+    let FAQ_ITEMS = [];
 
     let currentFilter = 'all';
     let activeFragmentId = null;
@@ -1556,26 +1550,29 @@
         PROJECTS = Array.isArray(payload.projects) ? payload.projects.map(normalizeProject) : [];
         FRAGMENTS = Array.isArray(payload.fragments) ? payload.fragments : [];
         NEWS_ITEMS = Array.isArray(payload.news) ? payload.news : [];
+        FAQ_ITEMS = Array.isArray(payload.faq) ? payload.faq : [];
         activeFragmentId = FRAGMENTS.length ? FRAGMENTS[0].id : null;
         renderProjects();
         renderFragments();
         renderNews();
+        renderFaq();
         setTimeout(() => { updateProjectsEdgeArrows(); updateNewsEdgeArrows(); }, 80);
       } catch (err) {
-        console.error('Не удалось загрузить oprus_data.json:', err);
-        const msg = '<p class="py-8 text-sm text-subtle">Не удалось загрузить данные из <code>oprus_data.json</code>. Откройте сайт через локальный сервер или хостинг.</p>';
+        console.error('Не удалось загрузить данные:', err);
+        const msg = '<p class="py-8 text-sm text-subtle">Не удалось загрузить данные.</p>';
         const pr = document.getElementById('projectsRail');
         const nr = document.getElementById('newsRail');
         const fl = document.getElementById('fragmentList');
+        const fq = document.getElementById('faqList');
         if (pr) pr.innerHTML = msg;
         if (nr) nr.innerHTML = msg;
         if (fl) fl.innerHTML = msg;
+        if (fq) fq.innerHTML = msg;
       }
     }
 
     /* Init */
     renderFundraising();
-    renderFaq();
     updateHeaderSupportState();
     loadSiteData();
   </script>
