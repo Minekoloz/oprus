@@ -1139,7 +1139,8 @@
       vkLink.href = current.vkUrl;
       fallbackLink.href = current.vkUrl;
       document.getElementById('playerProject').textContent = current.project;
-      document.getElementById('playerTitle').textContent = `${current.project} — ${current.title}`;
+      const isCover = (current.project || '').trim().toLowerCase() === 'кавер';
+      document.getElementById('playerTitle').textContent = isCover ? current.title : `${current.project} — ${current.title}`;
     }
 
     /* News Rail */
